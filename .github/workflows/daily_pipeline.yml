@@ -1,8 +1,8 @@
 name: Daily Apples & Ginos Pipeline
 
 on:
-  schedule:
-    - cron: '43 4 * * *'
+  #schedule:
+  #  - cron: '43 4 * * *'
   workflow_dispatch: 
 
 jobs:
