@@ -432,11 +432,12 @@ nhl_gl_raw <- nhl_paginated_pull(
         base_url = nhl_gl_base_url,
         max_retries = max_retries,
         sleep_time = sleep_time,
-        label = "nhl_gl_data"
-)
+        label = "nhl_gl_data")
 
 if (nrow(nhl_gl_raw) == 0) {
+        
         stop("Failed at nhl_gl_data: NHL API returned 0 game log records.")
+        
 }
 
 nhl_gl_data <- nhl_gl_raw |>
@@ -538,7 +539,8 @@ if(!file.exists("schedule.rds")) {
 
 # Load Functions
 
-get_play_by_play_data <- readRDS("functions/get_play_by_play_data.rds")
+source("functions/get_play_by_play_data.R")
+#get_play_by_play_data <- readRDS("functions/get_play_by_play_data.rds")
 
 get_on_ice_html <- readRDS("functions/get_on_ice_html.rds")
 
